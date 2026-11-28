@@ -1,0 +1,263 @@
+
+/* Page heading */
+
+.testdrive-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.testdrive-header h1 {
+    color: #183c60;
+    margin: 8px 0;
+    font-size: 32px;
+}
+
+.testdrive-header p:not(.eyebrow) {
+    color: #657281;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Booking form */
+
+.testdrive-card {
+    background: #ffffff;
+    border: 1px solid #e3e8ed;
+    border-radius: 9px;
+    padding: 28px;
+}
+
+.testdrive-card h2,
+.my-bookings-section h2 {
+    color: #183c60;
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+.testdrive-section-description {
+    color: #89939d;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.testdrive-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.testdrive-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.testdrive-field label {
+    color: #465566;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.testdrive-field input,
+.testdrive-field select {
+    width: 100%;
+    height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #dce2e8;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #263746;
+    font-size: 13px;
+    outline: none;
+}
+
+.testdrive-field input:focus,
+.testdrive-field select:focus {
+    border-color: #547b9c;
+    box-shadow: 0 0 0 2px rgba(84, 123, 156, 0.12);
+}
+
+.testdrive-field small {
+    font-size: 11px;
+    color: #89939d;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.testdrive-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+}
+
+.testdrive-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Feedback */
+
+.testdrive-success {
+    color: #34734b;
+    background: #e9f4ed;
+    border: 1px solid #d1e8d8;
+    border-radius: 6px;
+    padding: 14px 17px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+
+/* Existing bookings */
+
+.my-bookings-section {
+    margin-top: 42px;
+}
+
+.bookings-heading {
+    margin-bottom: 20px;
+}
+
+.bookings-heading p {
+    color: #89939d;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.bookings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.booking-card {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e3e8ed;
+    border-radius: 8px;
+}
+
+.booking-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.booking-id {
+    display: block;
+    color: #89939d;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.booking-card-header h3 {
+    color: #28445f;
+    font-size: 16px;
+    margin: 0;
+}
+
+.booking-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 20px;
+}
+
+.booking-details-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.booking-details-grid span {
+    color: #89939d;
+    font-size: 11px;
+}
+
+.booking-details-grid strong {
+    color: #465566;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Booking status */
+
+.booking-status {
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-confirmed {
+    background: #e9f4ed;
+    color: #34734b;
+}
+
+.status-completed {
+    background: #edf1f5;
+    color: #526171;
+}
+
+.status-cancelled {
+    background: #f9eaea;
+    color: #a04c4c;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+
+    .testdrive-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .testdrive-form {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .booking-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .testdrive-card {
+        padding: 18px;
+    }
+
+    .booking-card {
+        padding: 17px;
+    }
+
+    .booking-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-card-header {
+        flex-direction: column;
+    }
+
+}

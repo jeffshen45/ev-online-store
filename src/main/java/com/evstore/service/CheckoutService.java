@@ -22,17 +22,19 @@ public class CheckoutService {
 
     private final CartItemRepository cartRepo;
     private final VehicleRepository vehicleRepo;
-    private final VehicleOptionRepository optionRepo;
     private final CustomerRepository customerRepo;
     private final PurchaseRecordRepository purchaseRepo;
     private final LoanCalculatorService loanCalc;
 
-    public CheckoutService(CartItemRepository cartRepo, VehicleRepository vehicleRepo,
-                           VehicleOptionRepository optionRepo, CustomerRepository customerRepo,
-                           PurchaseRecordRepository purchaseRepo, LoanCalculatorService loanCalc) {
+    public CheckoutService(
+            CartItemRepository cartRepo,
+            VehicleRepository vehicleRepo,
+            CustomerRepository customerRepo,
+            PurchaseRecordRepository purchaseRepo,
+            LoanCalculatorService loanCalc) {
+
         this.cartRepo = cartRepo;
         this.vehicleRepo = vehicleRepo;
-        this.optionRepo = optionRepo;
         this.customerRepo = customerRepo;
         this.purchaseRepo = purchaseRepo;
         this.loanCalc = loanCalc;
@@ -65,6 +67,13 @@ public class CheckoutService {
 
         for (CartItem item : items) {
             Vehicle v = item.getVehicle();
+         // Prevent purchasing a vehicle that another customer has already bought.
+            if (v.getAvailability() != Vehicle.AvailabilityStatus.AVAILABLE) {
+                throw new IllegalStateException(
+                        "This vehicle is no longer available for purchase: "
+                        + v.getMake() + " " + v.getModel()
+                );
+            }
             if (!boughtVehicleIds.add(v.getId())) {
                 continue;   // a vehicle can only be bought once
             }
@@ -74,10 +83,12 @@ public class CheckoutService {
             r.setModel(v.getModel());
             r.setModelYear(v.getModelYear());
             r.setMileage(v.getMileage());
+            r.setVehicleId(v.getId());
             r.setFinalPrice(item.getUnitPrice());
             r.setSelections(new java.util.HashMap<>(item.getSelections()));
             r.setPaymentType(paymentType);
             r.setPurchasedAt(LocalDateTime.now());
+            
 
             if (loan) {
                 BigDecimal down = item.getUnitPrice().multiply(downPercent)
@@ -90,12 +101,23 @@ public class CheckoutService {
             records.add(purchaseRepo.save(r));
         }
 
-        // remove everything that points at the vehicle, then the vehicle itself
-        for (Long vehicleId : boughtVehicleIds) {
-            cartRepo.deleteByVehicle_Id(vehicleId);
-            optionRepo.deleteByVehicle_Id(vehicleId);
-            vehicleRepo.deleteById(vehicleId);
-        }
+     // Remove purchased vehicles from carts and mark them as sold.
+     // Keep the vehicle and its customization options in the database.
+     for (Long vehicleId : boughtVehicleIds) {
+
+         cartRepo.deleteByVehicle_Id(vehicleId);
+
+         Vehicle purchasedVehicle = vehicleRepo.findById(vehicleId)
+                 .orElseThrow(() -> new IllegalStateException(
+                         "Purchased vehicle could not be found: " + vehicleId
+                 ));
+
+         purchasedVehicle.setAvailability(
+                 Vehicle.AvailabilityStatus.SOLD
+         );
+
+         vehicleRepo.save(purchasedVehicle);
+     }
         return records;
     }
 }

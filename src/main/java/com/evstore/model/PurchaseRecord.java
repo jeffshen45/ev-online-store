@@ -12,6 +12,7 @@ public class PurchaseRecord {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    
 
     @ManyToOne
     private Customer customer;
@@ -22,6 +23,8 @@ public class PurchaseRecord {
     private int modelYear;
     private int mileage;
     private BigDecimal finalPrice;
+ // Original vehicle ID, retained even after purchase.
+    private Long vehicleId;
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "purchase_record_selection", joinColumns = @JoinColumn(name = "purchase_record_id"))
@@ -152,5 +155,11 @@ public class PurchaseRecord {
 		this.purchasedAt = purchasedAt;
 	}
 
-    
+	public Long getVehicleId() {
+	    return vehicleId;
+	}
+
+	public void setVehicleId(Long vehicleId) {
+	    this.vehicleId = vehicleId;
+	}
 }
