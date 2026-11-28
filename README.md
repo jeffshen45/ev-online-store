@@ -4,9 +4,11 @@ EV e-commerce platform developed for EECS 4413.
 ## How to Run the Application
 1. Clone or download the repository.
 2. In Eclipse (or preferred IDE), right-click the project folder -> **Maven** -> **Update Project...**
-3. Navigate to `src/main/java` -> `com.evstore`.
-4. Right-click `EvstoreApplication.java` -> **Run As** -> **Java Application**.
-5. Open your web browser and navigate to `http://localhost:8080`.
+3. Prior to running, ensure there is a 'data' folder at the root of project
+4. If not, create one. 
+5. Navigate to `src/main/java` -> `com.evstore`.
+6. Right-click `EvstoreApplication.java` -> **Run As** -> **Java Application**.
+7. Open your web browser and navigate to `http://localhost:8080`.
 
 ## Web UI & User Navigation
 The application provides browser accessible Thymeleaf views connecting directly to the service layer and database persistence:
