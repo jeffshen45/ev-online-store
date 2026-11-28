@@ -90,6 +90,7 @@ function VehicleDetails() {
     })
     // Review form information.
     const [reviewForm, setReviewForm] = useState({
+        displayName: '',
         rating: 5,
         comment: ''
     })
@@ -131,21 +132,17 @@ function VehicleDetails() {
                 if (reviewResult.currentUserReview) {
                 
                     setReviewForm({
-                
+                        displayName: reviewResult.currentUserReview.displayName || '',
                         rating: reviewResult.currentUserReview.rating,
-                
                         comment: reviewResult.currentUserReview.comment
-                
                     })
                 
                 } else {
                 
                     setReviewForm({
-                
+                        displayName: '',
                         rating: 5,
-                
                         comment: ''
-                
                     })
                 
                 }
@@ -295,6 +292,17 @@ function VehicleDetails() {
     ]
 
 
+// Update the review's public display name.
+function handleDisplayNameChange(event) {
+
+    setReviewForm(current => ({
+        ...current,
+        displayName: event.target.value
+    }))
+
+}
+
+
 // Update the review's written comment.
 function handleReviewCommentChange(event) {
 
@@ -380,11 +388,9 @@ async function handleReviewSubmit(event) {
         if (updatedReviews.currentUserReview) {
 
             setReviewForm({
-
+                displayName: updatedReviews.currentUserReview.displayName || '',
                 rating: updatedReviews.currentUserReview.rating,
-
                 comment: updatedReviews.currentUserReview.comment
-
             })
 
         }
@@ -666,6 +672,29 @@ async function handleReviewSubmit(event) {
 
         <form onSubmit={handleReviewSubmit}>
 
+            <div className="review-display-name-field">
+
+                <label htmlFor="reviewDisplayName">
+                    Display Name
+                </label>
+
+                <input
+                    id="reviewDisplayName"
+                    type="text"
+                    value={reviewForm.displayName}
+                    onChange={handleDisplayNameChange}
+                    placeholder="e.g. EV Enthusiast"
+                    maxLength={40}
+                    required
+                />
+
+                <small>
+                    This name will be visible to other customers.
+                </small>
+
+            </div>
+
+
             <div className="review-rating-input">
 
                 <label>Your Rating</label>
@@ -754,6 +783,7 @@ async function handleReviewSubmit(event) {
 
                 disabled={
                     reviewSubmitting ||
+                    !reviewForm.displayName.trim() ||
                     !reviewForm.comment.trim()
                 }
 
@@ -844,7 +874,7 @@ async function handleReviewSubmit(event) {
 
                     <div>
 
-                        <h3>{review.username}</h3>
+                        <h3>{review.displayName || 'EV Store Customer'}</h3>
 
                         <span>
                             {new Date(review.createdAt)

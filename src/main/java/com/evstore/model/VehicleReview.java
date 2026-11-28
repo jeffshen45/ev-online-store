@@ -29,6 +29,10 @@ public class VehicleReview {
     @JoinColumn(name = "vehicle_id", nullable = false)
     private Vehicle vehicle;
 
+    // Name displayed publicly with the review.
+    @Column(length = 40)
+    private String displayName;
+
     @Column(nullable = false)
     private Integer rating;
 
@@ -41,42 +45,34 @@ public class VehicleReview {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-
     public VehicleReview() {
     }
-
 
     public VehicleReview(
             Customer customer,
             Vehicle vehicle,
+            String displayName,
             Integer rating,
             String comment) {
 
         this.customer = customer;
         this.vehicle = vehicle;
+        this.displayName = displayName;
         this.rating = rating;
         this.comment = comment;
     }
 
-
     @PrePersist
     protected void onCreate() {
-
         LocalDateTime now = LocalDateTime.now();
-
         createdAt = now;
         updatedAt = now;
-
     }
-
 
     @PreUpdate
     protected void onUpdate() {
-
         updatedAt = LocalDateTime.now();
-
     }
-
 
     public Long getId() {
         return id;
@@ -88,6 +84,14 @@ public class VehicleReview {
 
     public Vehicle getVehicle() {
         return vehicle;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
     }
 
     public Integer getRating() {

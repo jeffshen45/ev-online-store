@@ -1,4 +1,3 @@
-
 /* Overall reviews section */
 
 .reviews-section {
@@ -80,18 +79,48 @@
     margin-bottom: 23px;
 }
 
-.review-rating-input {
+.review-display-name-field {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
     margin-bottom: 23px;
 }
 
+.review-display-name-field label,
 .review-rating-input label,
 .review-comment-field label {
     color: #465566;
     font-size: 13px;
     font-weight: 600;
+}
+
+.review-display-name-field input {
+    width: 100%;
+    max-width: 420px;
+    padding: 11px 12px;
+    border: 1px solid #dce2e8;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #263746;
+    font-size: 13px;
+    outline: none;
+}
+
+.review-display-name-field input:focus {
+    border-color: #547b9c;
+    box-shadow: 0 0 0 2px rgba(84, 123, 156, 0.12);
+}
+
+.review-display-name-field small {
+    color: #89939d;
+    font-size: 11px;
+}
+
+.review-rating-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 23px;
 }
 
 .interactive-stars {
