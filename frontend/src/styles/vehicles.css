@@ -1,0 +1,335 @@
+
+/* Inventory heading */
+
+.inventory-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.inventory-header h1 {
+    margin: 8px 0;
+}
+
+.inventory-description {
+    color: #657281;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+
+/* Filter panel */
+
+.filter-panel {
+    background: #ffffff;
+    border: 1px solid #e3e8ed;
+    border-radius: 9px;
+    padding: 25px;
+}
+
+.filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.filter-heading h2 {
+    color: #183c60;
+    font-size: 20px;
+    margin: 0;
+}
+
+.text-button {
+    background: none;
+    border: none;
+    color: #28577d;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.text-button:hover {
+    text-decoration: underline;
+}
+
+.filter-section {
+    padding: 22px 0;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.filter-section:last-of-type {
+    border-bottom: none;
+}
+
+.filter-section h3 {
+    font-size: 15px;
+    color: #35475a;
+    margin: 0 0 17px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 20px;
+}
+
+.sort-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.filter-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #465566;
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #dce2e8;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #263746;
+    outline: none;
+    font-size: 13px;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    border-color: #547b9c;
+    box-shadow: 0 0 0 2px rgba(84, 123, 156, 0.12);
+}
+
+.filter-field input::placeholder {
+    color: #a0a9b2;
+}
+
+
+/* Range inputs */
+
+.range-inputs {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+
+.range-inputs span {
+    font-size: 12px;
+    color: #89939d;
+}
+
+.filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.filter-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Results section */
+
+.inventory-results {
+    margin-top: 38px;
+}
+
+.results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.results-heading h2 {
+    font-size: 21px;
+    color: #183c60;
+    margin: 0 0 5px;
+}
+
+.results-heading p {
+    font-size: 13px;
+    color: #89939d;
+    margin: 0;
+}
+
+
+/* Vehicle table */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e3e8ed;
+    border-radius: 8px;
+}
+
+.vehicle-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    text-align: left;
+    font-size: 13px;
+}
+
+.vehicle-table th {
+    background: #f5f7f9;
+    color: #536273;
+    font-weight: 600;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.vehicle-table td {
+    padding: 16px 15px;
+    border-top: 1px solid #edf0f3;
+    color: #536273;
+    white-space: nowrap;
+}
+
+.vehicle-table tbody tr:hover {
+    background: #fafbfd;
+}
+
+.vehicle-name {
+    font-weight: 600;
+    color: #204b70;
+}
+
+.vehicle-name:hover {
+    text-decoration: underline;
+}
+
+.vehicle-price {
+    font-weight: 600;
+    color: #263746 !important;
+}
+
+
+/* Availability labels */
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 4px;
+    background: #edf1f5;
+    color: #526171;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-available {
+    background: #e9f4ed;
+    color: #34734b;
+}
+
+.status-reserved {
+    background: #fff4df;
+    color: #956b20;
+}
+
+.status-sold {
+    background: #f9eaea;
+    color: #a04c4c;
+}
+
+
+/* Delete button */
+
+.button-small {
+    padding: 7px 11px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button-danger {
+    background: #ffffff;
+    border-color: #e6caca;
+    color: #a04c4c;
+}
+
+.button-danger:hover {
+    background: #fdf1f1;
+}
+
+
+/* Empty state and errors */
+
+.empty-state {
+    background: #f7f9fb;
+    border: 1px solid #e6ebef;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.empty-state h3 {
+    color: #34485a;
+}
+
+.empty-state p {
+    color: #788592;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.inventory-message {
+    border-radius: 6px;
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.error-message {
+    color: #a33f3f;
+    background: #fcf0f0;
+    border: 1px solid #efd5d5;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 850px) {
+    .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .inventory-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filter-grid,
+    .sort-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-panel {
+        padding: 17px;
+    }
+
+    .vehicle-table th,
+    .vehicle-table td {
+        padding: 12px;
+    }
+}

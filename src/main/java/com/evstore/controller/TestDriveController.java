@@ -1,6 +1,8 @@
 package com.evstore.controller;
 
 import com.evstore.dto.TestDriveRequest;
+import com.evstore.dto.TestDriveBookingResponse;
+import java.util.stream.Collectors;
 import com.evstore.model.Customer;
 import com.evstore.model.TestDriveBooking;
 import com.evstore.service.TestDriveService;
@@ -57,17 +59,33 @@ public class TestDriveController {
     }
 
     // retrieves all test drives for the active customer
-    @GetMapping("/my-bookings")
-    public ResponseEntity<?> getMyBookings(HttpSession session) {
-        Customer loggedInCustomer = (Customer) session.getAttribute("LOGGED_IN_CUSTOMER");
-        if (loggedInCustomer == null) {
-            Map<String, String> error = new HashMap<>();
-            error.put("error", "You must be signed in to view bookings.");
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
-        }
-        List<TestDriveBooking> bookings = testDriveService.getCustomerBookings(loggedInCustomer.getId());
-        return ResponseEntity.ok(bookings);
+
+@GetMapping("/my-bookings")
+	public ResponseEntity<?> getMyBookings(HttpSession session) {
+
+    Customer loggedInCustomer =
+            (Customer) session.getAttribute("LOGGED_IN_CUSTOMER");
+
+    if (loggedInCustomer == null) {
+
+        Map<String, String> error = new HashMap<>();
+
+        error.put("error", "You must be signed in to view bookings.");
+
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(error);
     }
+
+    List<TestDriveBookingResponse> bookings =
+            testDriveService.getCustomerBookings(loggedInCustomer.getId())
+                    .stream()
+                    .map(TestDriveBookingResponse::new)
+                    .collect(Collectors.toList());
+
+    return ResponseEntity.ok(bookings);
+}
+
 }
 
 

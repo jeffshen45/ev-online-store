@@ -20,17 +20,31 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.evstore.model.Vehicle;
 import com.evstore.service.VehicleService;
+import com.evstore.dto.VehicleFilter;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 
+import com.evstore.dto.VehicleOptionResponse;
+import com.evstore.model.VehicleOption;
+import com.evstore.service.CartService;
 @RestController
 class VehicleController {
 
   private final VehicleService service;
   private final VehicleModelAssembler assembler;
+  private final CartService cartService;
 
-  VehicleController(VehicleService service, VehicleModelAssembler assembler) {
-    this.service = service;
-    this.assembler = assembler;
-  }
+  VehicleController(
+	        VehicleService service,
+	        VehicleModelAssembler assembler,
+	        CartService cartService) {
+
+	    this.service = service;
+	    this.assembler = assembler;
+	    this.cartService = cartService;
+	}
 
   //Sort by price and ascending as default
   @GetMapping("/api/vehicles")
@@ -87,4 +101,30 @@ class VehicleController {
     service.deleteById(id);
     return ResponseEntity.noContent().build();
   }
+//Search vehicles using any combination of filters
+@GetMapping("/api/vehicles/search")
+public List<Vehicle> search(@ModelAttribute VehicleFilter filter) {
+   return service.searchVehicles(filter);
+}
+//Retrieve customization options for an individual vehicle
+@GetMapping("/api/vehicles/{id}/options")
+public Map<String, List<VehicleOptionResponse>> getVehicleOptions(
+     @PathVariable Long id) {
+
+ Vehicle vehicle = service.findById(id)
+         .orElseThrow(() -> new VehicleNotFoundException(id));
+
+ return cartService.getOptions(vehicle).stream()
+         .collect(Collectors.groupingBy(
+                 VehicleOption::getCategory,
+                 TreeMap::new,
+                 Collectors.mapping(
+                         option -> new VehicleOptionResponse(
+                                 option.getName(),
+                                 option.getPriceDelta()
+                         ),
+                         Collectors.toList()
+                 )
+         ));
+}
 }

@@ -32,7 +32,11 @@ public class CartService {
     public CartItem addToCart(String cartOwner, Long vehicleId, Map<String, String> choices) {
         Vehicle vehicle = vehicleRepo.findById(vehicleId)
                 .orElseThrow(() -> new IllegalArgumentException("Vehicle not found: " + vehicleId));
-
+        if (vehicle.getAvailability() != Vehicle.AvailabilityStatus.AVAILABLE) {
+            throw new IllegalArgumentException(
+                    "This vehicle is not currently available for purchase."
+            );
+        }
         BigDecimal price = vehicle.getPrice();
         for (Map.Entry<String, String> c : choices.entrySet()) {
             VehicleOption option = optionRepo
