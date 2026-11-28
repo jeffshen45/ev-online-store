@@ -16,6 +16,7 @@ public class PurchaseRecordResponse {
     private String model;
     private int modelYear;
     private int mileage;
+    private Long vehicleId;
 
     private BigDecimal finalPrice;
 
@@ -38,7 +39,7 @@ public class PurchaseRecordResponse {
         this.model = record.getModel();
         this.modelYear = record.getModelYear();
         this.mileage = record.getMileage();
-
+        this.vehicleId = record.getVehicleId();
         this.finalPrice = record.getFinalPrice();
 
         this.selections = new HashMap<>(record.getSelections());
@@ -103,5 +104,8 @@ public class PurchaseRecordResponse {
 
     public LocalDateTime getPurchasedAt() {
         return purchasedAt;
+    }
+    public Long getVehicleId() {
+        return vehicleId;
     }
 }

@@ -193,6 +193,19 @@ function Purchases() {
 
                                 </div>
 
+                                {purchase.vehicleId && (
+
+                                    <div className="purchase-review-link">
+
+                                        <Link
+                                            to={`/vehicles/${purchase.vehicleId}`}
+                                            className="button button-secondary"
+                                    >
+                                        View Vehicle & Reviews
+                                    </Link>
+
+                                    </div>
+                                )}
 
                                 <div className="purchase-details-grid">
 

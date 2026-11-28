@@ -371,4 +371,9 @@
     .cart-item {
         padding: 17px;
     }
+
+    .purchase-review-link {
+        margin-top: 17px;
+    }
+
 }
