@@ -1,4 +1,3 @@
-
 import {
     createContext,
     useCallback,
@@ -11,6 +10,8 @@ import { apiRequest } from '../services/api'
 
 
 const AuthContext = createContext(null)
+
+
 
 
 export function AuthProvider({ children }) {
@@ -28,6 +29,7 @@ export function AuthProvider({ children }) {
 
             const currentUser = result.loggedIn
                 ? {
+                    id: result.id,
                     username: result.username,
                     email: result.email
                 }
@@ -63,6 +65,7 @@ export function AuthProvider({ children }) {
     // Log in using the existing Spring Boot authentication endpoint.
     const login = useCallback(async (credentials) => {
 
+		
         await apiRequest('/api/auth/login', {
 
             method: 'POST',
@@ -132,3 +135,4 @@ export function useAuth() {
     return useContext(AuthContext)
 
 }
+

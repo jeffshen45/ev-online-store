@@ -17,6 +17,7 @@ import Register from './pages/Register'
 import './App.css'
 import TestDrive from './pages/TestDrive.jsx'
 import LoanCalculator from './pages/LoanCalculator.jsx'
+import AdminReports from './pages/AdminReports.jsx'
 
 function Home() {
     return (
@@ -83,6 +84,8 @@ function PlaceholderPage({ title }) {
     )
 }
 
+
+
 function App() {
     return (
         <div className="app">
@@ -136,6 +139,12 @@ function App() {
                     element={<LoanCalculator />}
                 />
 
+                <Route
+                    path="/admin/reports"
+                    element={<AdminReports />}
+                />
+
+				
                 <Route
                     path="*"
                     element={<PlaceholderPage title="Page Not Found" />}
