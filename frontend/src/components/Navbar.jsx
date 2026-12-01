@@ -37,6 +37,7 @@ function Navbar() {
 
         { name: 'Home', path: '/' },
         { name: 'Vehicles', path: '/vehicles' },
+		
         { name: 'Test Drives', path: '/testdrive' },
         { name: 'Loan Calculator', path: '/loan-calculator' },
         { name: 'Cart', path: '/cart' }
@@ -49,6 +50,11 @@ function Navbar() {
         navigation.push({
             name: 'Purchases',
             path: '/purchases'
+        })
+
+        navigation.push({
+            name: 'Analytics',
+            path: '/admin/reports'
         })
 
     }
@@ -127,6 +133,7 @@ function Navbar() {
 
             </div>
 
+			
 
             {error && (
                 <div className="navbar-error">
