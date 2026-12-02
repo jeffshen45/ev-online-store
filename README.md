@@ -28,6 +28,19 @@ The application provides browser accessible Thymeleaf views connecting directly 
 * `POST /api/testdrive/book` - Reserve a test drive slot
 * `GET /api/testdrive/customer/{id}` - Fetch customer test drive bookings
 
+## AI Chatbot & Personalised Recommendations (PB 17, PB 18)
+The chatbot uses the Google Gemini API. Before starting the app, set your API key as an environment variable:
+```bash
+export GEMINI_API_KEY=your_key_here      # macOS / Linux
+setx GEMINI_API_KEY "your_key_here"      # Windows (restart the IDE afterwards)
+```
+In Eclipse you can instead add it under **Run Configurations -> Environment**. The model defaults to `gemini-flash-lite-latest` (backup: `gemini-flash-latest`) and can be changed with `GEMINI_MODEL`.
+Without a key, the chatbot still answers from the inventory and recommendations use the built-in matching engine.
+
+* `POST /api/chat` - Ask the inventory assistant a question (`{"message": "..."}`)
+* `POST /api/chat/recommend` - Personalised picks for the signed-in customer, based on their purchase history and the chat conversation (returns 401 if not signed in)
+* `GET /api/chat/health` - Chat service health check
+
 ## Running Tests
 Run the automated test suite directly through Maven or the IDE JUnit test runner:
 ```bash
