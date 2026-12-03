@@ -14,6 +14,7 @@ public class SpaController {
             "/register",
             "/vehicles",
             "/vehicles/new",
+            "/vehicles/compare",
             "/vehicles/{id}",
             "/cart",
             "/checkout",
