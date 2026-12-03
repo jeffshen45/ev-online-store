@@ -13,6 +13,16 @@ EV e-commerce platform developed for EECS 4413.
 9. Right-click `EvstoreApplication.java` -> **Run As** -> **Java Application**.
 10. Open your web browser and navigate to `http://localhost:8080`.
 
+## Required Environment Variables
+
+- `STRIPE_SECRET_KEY` — Stripe secret key (starts with `sk_test_`).
+  Set in Eclipse Run Configuration → Environment, or export in your shell.
+- `VITE_STRIPE_PUBLISHABLE_KEY` — Stripe publishable key (starts with `pk_test_`).
+  Create `frontend/.env` with this value before running `npm run build`.
+- `GEMINI_API_KEY` — already documented below.
+
+Without these, payments will not work. The app will start if `STRIPE_SECRET_KEY` is unset.
+
 ## Web UI & User Navigation
 The application provides browser accessible Thymeleaf views connecting directly to the service layer and database persistence:
 * **Landing Page :** Central navigation hub linking to vehicle catalog, account management, and test drive booking.
