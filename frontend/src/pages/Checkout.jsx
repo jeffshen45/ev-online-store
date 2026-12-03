@@ -6,6 +6,7 @@ import { apiRequest } from '../services/api'
 import '../styles/store-pages.css'
 import '../styles/checkout.css'
 
+import StripePaymentForm from '../components/StripePaymentForm'
 
 function formatCurrency(value) {
 
@@ -74,9 +75,7 @@ function Checkout() {
 
 
     // Submit the order.
-    async function handleSubmit(event) {
-
-        event.preventDefault()
+    async function handleSubmit(paymentIntentId) {
 
         setError('')
         setSubmitting(true)
@@ -97,8 +96,9 @@ function Checkout() {
 
                     months: paymentType === 'LOAN'
                         ? Number(months)
-                        : 60
+                        : 60,
 
+					paymentIntentId: paymentIntentId 
                 })
 
             })
@@ -197,7 +197,7 @@ function Checkout() {
             )}
 
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={e => e.preventDefault()}>
 
                 <div className="checkout-layout">
 
@@ -414,15 +414,15 @@ function Checkout() {
                         )}
 
 
-                        <button
-                            type="submit"
-                            className="button button-primary place-order-button"
-                            disabled={submitting || items.length === 0}
-                        >
-                            {submitting
-                                ? 'Processing Order...'
-                                : 'Place Order'}
-                        </button>
+						{submitting
+						    ? <p className="checkout-processing">Payment received, finalizing order...</p>
+						    : <StripePaymentForm
+							    amount={Number(total)}
+							    paymentType={paymentType}
+							    downPercent={downPercent}
+							    onPaymentConfirmed={handleSubmit}
+							/>
+						}
 
 
                         <p className="checkout-disclaimer">
