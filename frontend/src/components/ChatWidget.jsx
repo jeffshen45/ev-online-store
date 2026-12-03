@@ -1,7 +1,11 @@
 import { useState, useRef, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import { apiRequest } from '../services/api'
 import '../styles/chat.css'
 
 export default function ChatWidget() {
+    const { user } = useAuth()
     const [isOpen, setIsOpen] = useState(false)
     const [isFullScreen, setIsFullScreen] = useState(false)
     const [inputMessage, setInputMessage] = useState('')
@@ -80,6 +84,47 @@ export default function ChatWidget() {
         }
     }
 
+    // PB18 - personalised recommendations from purchase history + this conversation
+    const handleRecommend = async () => {
+        if (isLoading || !user) {
+            return
+        }
+
+        const history = messages.map((m) => ({ role: m.role, text: m.text }))
+        const withRequest = [...messages, { role: 'user', text: 'Recommend vehicles for me' }]
+        setMessages(withRequest)
+        setIsLoading(true)
+
+        try {
+            const data = await apiRequest('/api/chat/recommend', {
+                method: 'POST',
+                body: JSON.stringify({ messages: history })
+            })
+            setMessages([
+                ...withRequest,
+                {
+                    role: 'assistant',
+                    text: data?.summary || 'Here are some vehicles picked for you:',
+                    recommendations: data?.recommendations || []
+                }
+            ])
+        } catch (error) {
+            setMessages([
+                ...withRequest,
+                { role: 'assistant', text: error.message || 'Could not load recommendations right now.' }
+            ])
+        } finally {
+            setIsLoading(false)
+        }
+    }
+
+    const formatPrice = (price) => {
+        if (price === null || price === undefined) {
+            return ''
+        }
+        return Number(price).toLocaleString('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 })
+    }
+
     let windowClassName = 'chat-window'
     if (isFullScreen) {
         windowClassName = 'chat-window fullscreen'
@@ -138,6 +183,24 @@ export default function ChatWidget() {
                             return (
                                 <div key={index} className={bubbleClass}>
                                     {msg.text}
+                                    {msg.recommendations && msg.recommendations.length > 0 && (
+                                        <div className="chat-recs">
+                                            {msg.recommendations.map((rec) => (
+                                                <Link
+                                                    key={rec.vehicleId}
+                                                    to={`/vehicles/${rec.vehicleId}`}
+                                                    className="chat-rec-card"
+                                                    onClick={() => setIsFullScreen(false)}
+                                                >
+                                                    <div className="chat-rec-top">
+                                                        <strong>{rec.title}</strong>
+                                                        <span>{formatPrice(rec.price)}</span>
+                                                    </div>
+                                                    <p>{rec.reason}</p>
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
                             )
                         })}
@@ -147,6 +210,23 @@ export default function ChatWidget() {
                             </div>
                         )}
                         <div ref={messagesEndRef} />
+                    </div>
+
+                    <div className="chat-rec-bar">
+                        {user ? (
+                            <button
+                                type="button"
+                                className="chat-rec-btn"
+                                onClick={handleRecommend}
+                                disabled={isLoading}
+                            >
+                                ✨ Recommend for me
+                            </button>
+                        ) : (
+                            <span className="chat-rec-hint">
+                                <Link to="/login" onClick={() => setIsFullScreen(false)}>Sign in</Link> to get personalised vehicle picks
+                            </span>
+                        )}
                     </div>
 
                     <form className="chat-input-area" onSubmit={handleSendMessage}>
