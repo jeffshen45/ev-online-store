@@ -1,0 +1,122 @@
+.reports-container {
+    max-width: 1080px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.reports-header {
+    margin-bottom: 2rem;
+}
+
+.reports-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.5rem;
+}
+
+.reports-header p {
+    color: #6b7280;
+    font-size: 1rem;
+}
+
+
+.metrics-grid 
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.metric-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e5e7eb;
+}
+
+.metric-card.accent {
+    border-left: 4px solid #2563eb;
+}
+
+.metric-card.success {
+    border-left: 4px solid #16a34a;
+}
+
+.metric-card.warning {
+    border-left: 4px solid #d97706;
+}
+
+.metric-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+    margin-bottom: 0.75rem;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.breakdown-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e5e7eb;
+}
+
+.breakdown-card h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 1.25rem;
+}
+
+.model-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+.model-table th,
+.model-table td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.model-table th {
+    font-weight: 600;
+    color: #4b5563;
+    background-color: #f9fafb;
+    font-size: 0.875rem;
+}
+
+.model-table tr:hover td {
+    background-color: #f9fafb;
+}
+
+.reports-status-message 
+{
+    padding: 2rem;
+    text-align: center;
+    color: #4b5563;
+    font-size: 1.1rem;
+}
+
+.reports-error-banner {
+    padding: 1rem 1.25rem;
+    background-color: #fef2f2;
+    border: 1px solid #f87171;
+    color: #b91c1c;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}

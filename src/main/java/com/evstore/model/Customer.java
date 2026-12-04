@@ -1,6 +1,7 @@
 package com.evstore.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
 // maps this class to our "customers" table in the database
 @Entity
@@ -24,6 +25,9 @@ public class Customer {
     @Column(nullable = false)     // store the hashed password here, never raw text
     private String password;    
 
+    @Column
+    private LocalDateTime lastMaintenanceNotifiedAt;
+    
     // optional address field, needed for at home test drive bookings
     private String address;
 
@@ -72,6 +76,13 @@ public class Customer {
     }
     public void setAddress(String address) {
     	this.address = address; 
+    }
+    public LocalDateTime getLastMaintenanceNotifiedAt() {
+        return lastMaintenanceNotifiedAt;
+    }
+
+    public void setLastMaintenanceNotifiedAt(LocalDateTime lastMaintenanceNotifiedAt) {
+        this.lastMaintenanceNotifiedAt = lastMaintenanceNotifiedAt;
     }
 }
 

@@ -59,12 +59,14 @@ public class AccountController {
 
             Map<String, Object> responseBody = new HashMap<>();
             responseBody.put("message", "Login successful.");
+            responseBody.put("id", authenticatedCustomer.getId());
             responseBody.put("username", authenticatedCustomer.getUsername());
             responseBody.put("email", authenticatedCustomer.getEmail());
 
             return ResponseEntity.ok(responseBody);
 
-        } catch (IllegalArgumentException ex) {
+        } 
+        catch (IllegalArgumentException ex) {
             // invalid credentials or missing fields
             Map<String, String> errorBody = new HashMap<>();
             errorBody.put("error", ex.getMessage());
@@ -80,6 +82,7 @@ public class AccountController {
         // invalidate current session completely
         session.invalidate();
 
+        
         Map<String, String> responseBody = new HashMap<>();
         responseBody.put("message", "Logged out successfully.");
         return ResponseEntity.ok(responseBody);
@@ -98,13 +101,16 @@ public class AccountController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(responseBody);
         }
 
+        
         Map<String, Object> responseBody = new HashMap<>();
         responseBody.put("loggedIn", true);
+        responseBody.put("id", currentCustomer.getId());
         responseBody.put("username", currentCustomer.getUsername());
         responseBody.put("email", currentCustomer.getEmail());
 
         return ResponseEntity.ok(responseBody);
     }
 }
+
 
 
