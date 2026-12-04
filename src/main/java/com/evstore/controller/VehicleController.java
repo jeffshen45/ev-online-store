@@ -106,6 +106,17 @@ class VehicleController {
 public List<Vehicle> search(@ModelAttribute VehicleFilter filter) {
    return service.searchVehicles(filter);
 }
+//Retrieve two vehicles so they can be compared side by side
+@GetMapping("/api/vehicles/compare")
+public ResponseEntity<?> compare(@RequestParam List<Long> ids) {
+ try {
+     return ResponseEntity.ok(service.compareVehicles(ids));
+ } catch (IllegalArgumentException e) {
+     Map<String, String> error = new java.util.HashMap<>();
+     error.put("error", e.getMessage());
+     return ResponseEntity.badRequest().body(error);
+ }
+}
 //Retrieve customization options for an individual vehicle
 @GetMapping("/api/vehicles/{id}/options")
 public Map<String, List<VehicleOptionResponse>> getVehicleOptions(

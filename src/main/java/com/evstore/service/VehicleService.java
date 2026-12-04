@@ -24,9 +24,13 @@ public class VehicleService {
 
     private static final Set<String> SORTABLE_FIELDS =
             Set.of("price", "mileage");
-
+    
     private final VehicleRepository repository;
 
+    //	# of vehicles to show side by side on comparison page
+    private static final int COMPARISON_SIZE = 2;
+
+    
     public VehicleService(VehicleRepository repository) {
         this.repository = repository;
     }
@@ -201,6 +205,28 @@ public class VehicleService {
         }
     }
 
+    //	Retrieve two different vehicles for comparison
+    public List<Vehicle> compareVehicles(List<Long> ids) {
+
+        if (ids == null || ids.size() != COMPARISON_SIZE) {
+            throw new IllegalArgumentException(
+                    "Select exactly two vehicles to compare");
+        }
+        if (ids.stream().distinct().count() != COMPARISON_SIZE) {
+            throw new IllegalArgumentException(
+                    "Select two different vehicles to compare");
+        }
+        // Keep the same order the customer selected the vehicles in
+        List<Vehicle> vehicles = new ArrayList<>();
+
+        for (Long id : ids) {
+            vehicles.add(repository.findById(id)
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "Vehicle not found with id: " + id)));
+        }
+        return vehicles;
+    }
+    
     public Optional<Vehicle> findById(Long id) {
         return repository.findById(id);
     }

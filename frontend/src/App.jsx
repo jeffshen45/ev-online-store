@@ -7,6 +7,7 @@ import ChatWidget from './components/ChatWidget'
 import Vehicles from './pages/Vehicles'
 import VehicleForm from './pages/VehicleForm'
 import VehicleDetails from './pages/VehicleDetails'
+import VehicleCompare from './pages/VehicleCompare'
 import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Purchases from './pages/Purchases'
@@ -100,7 +101,11 @@ function App() {
                 {/* Vehicle pages */}
                 <Route path="/vehicles" element={<Vehicles />} />
                 <Route path="/vehicles/new" element={<VehicleForm />} />
+				
                 <Route path="/vehicles/:id" element={<VehicleDetails />} />
+
+				<Route path="/vehicles/compare" element={<VehicleCompare />} />
+				
 
                 {/* Authentication pages */}
                 <Route path="/login" element={<Login />} />

@@ -1,0 +1,64 @@
+@charset "UTF-8";
+
+/* Vehicle comparison */
+
+/* Two equal boxes instead of the details page's specifications + customization layout */
+.compare-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.compare-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.compare-card-header h2 {
+    margin: 0;
+}
+
+.compare-card-price {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.compare-card-price span {
+    display: block;
+    color: #7b8792;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.compare-card-price strong {
+    color: #183c60;
+    font-size: 20px;
+}
+
+/* Specifications where the two vehicles have different values */
+.spec-item.spec-different {
+    background: #fff9e8;
+    border-radius: 4px;
+}
+
+.compare-details-link {
+    display: inline-block;
+    margin-top: 22px;
+}
+
+@media (max-width: 900px) {
+    .compare-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .compare-card-header {
+        flex-direction: column;
+    }
+
+    .compare-card-price {
+        text-align: left;
+    }
+}

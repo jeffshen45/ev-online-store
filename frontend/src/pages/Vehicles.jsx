@@ -1,9 +1,13 @@
 
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 import { apiRequest, getVehicles } from '../services/api'
 import '../styles/vehicles.css'
+
+
+//	only two vehicles can be compared
+const COMPARE_LIMIT = 2
 
 
 const EMPTY_FILTERS = {
@@ -61,10 +65,15 @@ function formatMileage(value) {
 
 function Vehicles() {
 
+	const navigate = useNavigate()
+	
     const [vehicles, setVehicles] = useState([])
 
     const [filters, setFilters] = useState(EMPTY_FILTERS)
 
+	//	IDs of cars selected for comparison
+	const [selectedIds, setSelectedIds] = useState([])
+	
     const [activeFilters, setActiveFilters] = useState({
         sort: 'price',
         dir: 'asc'
@@ -84,7 +93,12 @@ function Vehicles() {
 
             const result = await getVehicles(criteria)
 
-            setVehicles(Array.isArray(result) ? result : [])
+			const list = Array.isArray(result) ? result : []
+
+			setVehicles(list)
+			setSelectedIds(current =>
+			    current.filter(id => list.some(v => v.id === id))
+			)
 
         } catch (err) {
 
@@ -154,6 +168,38 @@ function Vehicles() {
 
     }
 
+	
+	//	Select / unselect car (for comparison)
+	function handleToggleCompare(vehicleId) {
+
+	    setSelectedIds(current => {
+
+	        if (current.includes(vehicleId)) {
+	            return current.filter(id => id !== vehicleId)
+	        }
+
+	        //	Ignore extra selections once two vehicles are chosen
+	        if (current.length >= COMPARE_LIMIT) {
+	            return current
+	        }
+
+	        return [...current, vehicleId]
+
+	    })
+
+	}
+
+
+	//	Open car comparison page
+	function handleCompare() {
+
+	    if (selectedIds.length !== COMPARE_LIMIT) {
+	        return
+	    }
+
+	    navigate(`/vehicles/compare?ids=${selectedIds.join(',')}`)
+	}
+	
 
     // Delete an existing vehicle.
     async function handleDelete(vehicle) {
@@ -173,6 +219,11 @@ function Vehicles() {
                 { method: 'DELETE' }
             )
 
+			//	Deleted vehicle cannot be compared
+			setSelectedIds(current =>
+			    current.filter(id => id !== vehicle.id)
+			)
+			
             loadVehicles(activeFilters)
 
         } catch (err) {
@@ -506,6 +557,44 @@ function Vehicles() {
                     </div>
 
                 )}
+				
+				
+				{/* COMPARISON BAR */}
+
+				{!loading && vehicles.length > 0 && (
+
+				    <div className="compare-bar">
+
+				        <p>
+				            {selectedIds.length === 0
+				                ? 'Tick two vehicles to compare them side by side.'
+				                : `${selectedIds.length} of ${COMPARE_LIMIT} vehicles selected`}
+				        </p>
+
+				        <div className="compare-actions">
+
+				            {selectedIds.length > 0 && (
+				                <button
+				                    type="button"
+				                    className="text-button"
+				                    onClick={() => setSelectedIds([])}
+				                >
+				                    Clear selection
+				                </button>
+				            )}
+
+				            <button
+				                type="button"
+				                className="button button-primary"
+				                disabled={selectedIds.length !== COMPARE_LIMIT}
+				                onClick={handleCompare}
+				            >
+				                View Comparison
+				            </button>
+				        </div>
+				    </div>
+
+				)}
 
 
                 {!loading && vehicles.length > 0 && (
@@ -516,7 +605,8 @@ function Vehicles() {
 
                             <thead>
                                 <tr>
-                                    <th>Vehicle</th>
+                                	<th aria-label="Select for comparison"></th>    
+									<th>Vehicle</th>
                                     <th>Year</th>
                                     <th>Price</th>
                                     <th>Mileage</th>
@@ -532,6 +622,19 @@ function Vehicles() {
 
                                     <tr key={vehicle.id}>
 
+										<td>
+										    <input
+										        type="checkbox"
+										        aria-label={`Compare ${vehicle.make} ${vehicle.model}`}
+										        checked={selectedIds.includes(vehicle.id)}
+										        disabled={
+										            !selectedIds.includes(vehicle.id) &&
+										            selectedIds.length >= COMPARE_LIMIT
+										        }
+										        onChange={() => handleToggleCompare(vehicle.id)}
+										    />
+										</td>
+									
                                         <td>
                                             <Link
                                                 to={`/vehicles/${vehicle.id}`}
