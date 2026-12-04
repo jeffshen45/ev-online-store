@@ -1,6 +1,6 @@
 
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 import { apiRequest, getVehicles } from '../services/api'
 import '../styles/vehicles.css'
@@ -93,7 +93,12 @@ function Vehicles() {
 
             const result = await getVehicles(criteria)
 
-            setVehicles(Array.isArray(result) ? result : [])
+			const list = Array.isArray(result) ? result : []
+
+			setVehicles(list)
+			setSelectedIds(current =>
+			    current.filter(id => list.some(v => v.id === id))
+			)
 
         } catch (err) {
 
@@ -600,7 +605,8 @@ function Vehicles() {
 
                             <thead>
                                 <tr>
-                                    <th>Vehicle</th>
+                                	<th aria-label="Select for comparison"></th>    
+									<th>Vehicle</th>
                                     <th>Year</th>
                                     <th>Price</th>
                                     <th>Mileage</th>
