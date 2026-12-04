@@ -23,6 +23,15 @@ EV e-commerce platform developed for EECS 4413.
 
 Without these, payments will not work. The app will start if `STRIPE_SECRET_KEY` is unset.
 
+## To check Email Notifications
+* Navigate to 'mailtrap.io'
+<details>
+<summary>Click to reveal</summary>
+* Username: evstoretest@outlook.com
+* Password: Pokemon123456789!
+</details>
+
+
 ## Web UI & User Navigation
 The application provides browser accessible Thymeleaf views connecting directly to the service layer and database persistence:
 * **Landing Page :** Central navigation hub linking to vehicle catalog, account management, and test drive booking.
