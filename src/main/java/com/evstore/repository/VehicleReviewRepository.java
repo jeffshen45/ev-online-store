@@ -22,6 +22,10 @@ public interface VehicleReviewRepository
             Long vehicleId
     );
 
+    // Remove every review of a vehicle (used when the vehicle is deleted).
+    void deleteByVehicle_Id(Long vehicleId);
+
+    
     // Check whether the customer has already reviewed this vehicle.
     boolean existsByCustomer_IdAndVehicle_Id(
             Long customerId,

@@ -38,6 +38,10 @@ public class Vehicle {
     private Integer horsepower;
     private Integer seatingCapacity;
 
+ //	catalog type (make/model) of car; null for old rows until backfilled
+    private Long vehicleTypeId;
+
+    
     @Enumerated(EnumType.STRING)
     private AvailabilityStatus availability = AvailabilityStatus.AVAILABLE;
 
@@ -168,6 +172,14 @@ public class Vehicle {
 
     public void setSeatingCapacity(Integer seatingCapacity) {
         this.seatingCapacity = seatingCapacity;
+    }
+    
+    public Long getVehicleTypeId() {
+        return vehicleTypeId;
+    }
+
+    public void setVehicleTypeId(Long vehicleTypeId) {
+        this.vehicleTypeId = vehicleTypeId;
     }
 
     public AvailabilityStatus getAvailability() {

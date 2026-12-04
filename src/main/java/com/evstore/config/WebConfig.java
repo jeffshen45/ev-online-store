@@ -1,0 +1,22 @@
+package com.evstore.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+    private final AdminAccessInterceptor adminAccessInterceptor;
+
+    public WebConfig(AdminAccessInterceptor adminAccessInterceptor) {
+        this.adminAccessInterceptor = adminAccessInterceptor;
+    }
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        // the interceptor decides which of these requests need an admin
+        registry.addInterceptor(adminAccessInterceptor)
+                .addPathPatterns("/api/admin/**", "/api/vehicles", "/api/vehicles/*");
+    }
+}

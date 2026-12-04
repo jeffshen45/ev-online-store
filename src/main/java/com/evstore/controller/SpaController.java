@@ -20,7 +20,9 @@ public class SpaController {
             "/checkout",
             "/purchases",
             "/testdrive",
-            "/loan-calculator"
+            "/loan-calculator",
+            "/admin/inventory",
+            "/admin/reports"
     })
     public String forwardToReact() {
 

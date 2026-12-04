@@ -31,7 +31,8 @@ export function AuthProvider({ children }) {
                 ? {
                     id: result.id,
                     username: result.username,
-                    email: result.email
+                    email: result.email,
+					admin: result.admin === true
                 }
                 : null
 

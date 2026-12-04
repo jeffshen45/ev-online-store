@@ -2,6 +2,7 @@ import { Link, Routes, Route } from 'react-router-dom'
 
 import Navbar from './components/Navbar'
 import RequireAuth from './components/RequireAuth'
+import RequireAdmin from './components/RequireAdmin'
 import ChatWidget from './components/ChatWidget'
 
 import Vehicles from './pages/Vehicles'
@@ -19,6 +20,7 @@ import './App.css'
 import TestDrive from './pages/TestDrive.jsx'
 import LoanCalculator from './pages/LoanCalculator.jsx'
 import AdminReports from './pages/AdminReports.jsx'
+import AdminInventory from './pages/AdminInventory.jsx'
 
 import { Elements } from '@stripe/react-stripe-js'
 import { stripePromise } from './stripe'
@@ -154,6 +156,14 @@ function App() {
                     element={<AdminReports />}
                 />
 
+				<Route
+				    path="/admin/inventory"
+				    element={
+				        <RequireAdmin>
+				            <AdminInventory />
+				        </RequireAdmin>
+				    }
+				/>
 				
                 <Route
                     path="*"

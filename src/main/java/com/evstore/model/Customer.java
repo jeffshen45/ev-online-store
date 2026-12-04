@@ -28,6 +28,10 @@ public class Customer {
     @Column
     private LocalDateTime lastMaintenanceNotifiedAt;
     
+    // ADMIN accounts may manage inventory; a null role (older rows) counts as CUSTOMER
+    @Enumerated(EnumType.STRING)
+    private Role role = Role.CUSTOMER;
+    
     // optional address field, needed for at home test drive bookings
     private String address;
 
@@ -42,6 +46,8 @@ public class Customer {
         this.address = address;
     }
 
+    public enum Role { CUSTOMER, ADMIN }
+    
     // getters and setters 
     public Long getId() {
     	return id; 
@@ -83,6 +89,18 @@ public class Customer {
 
     public void setLastMaintenanceNotifiedAt(LocalDateTime lastMaintenanceNotifiedAt) {
         this.lastMaintenanceNotifiedAt = lastMaintenanceNotifiedAt;
+    }
+    
+    public Role getRole() {
+        return role != null ? role : Role.CUSTOMER;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+    public boolean isAdmin() {
+        return getRole() == Role.ADMIN;
     }
 }
 

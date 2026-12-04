@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 import { apiRequest, getVehicles } from '../services/api'
+import { useAuth } from '../context/AuthContext'
 import '../styles/vehicles.css'
 
 
@@ -66,6 +67,9 @@ function formatMileage(value) {
 function Vehicles() {
 
 	const navigate = useNavigate()
+	
+	const { user } = useAuth()
+	const isAdmin = Boolean(user && user.admin)
 	
     const [vehicles, setVehicles] = useState([])
 
@@ -252,12 +256,14 @@ function Vehicles() {
                     </p>
                 </div>
 
-                <Link
-                    to="/vehicles/new"
-                    className="button button-primary"
-                >
-                    + Add Vehicle
-                </Link>
+				{isAdmin && (
+				    <Link
+				        to="/admin/inventory"
+				        className="button button-primary"
+				    >
+				        Manage Inventory
+				    </Link>
+				)}
 
             </div>
 
@@ -611,7 +617,7 @@ function Vehicles() {
                                     <th>Price</th>
                                     <th>Mileage</th>
                                     <th>Availability</th>
-                                    <th>Actions</th>
+									{isAdmin && <th>Actions</th>}
                                 </tr>
                             </thead>
 
@@ -660,15 +666,17 @@ function Vehicles() {
                                             </span>
                                         </td>
 
-                                        <td>
-                                            <button
-                                                type="button"
-                                                className="button-small button-danger"
-                                                onClick={() => handleDelete(vehicle)}
-                                            >
-                                                Delete
-                                            </button>
-                                        </td>
+										{isAdmin && (
+										    <td>
+										        <button
+										            type="button"
+										            className="button-small button-danger"
+										            onClick={() => handleDelete(vehicle)}
+										        >
+										            Delete
+										        </button>
+										    </td>
+										)}
 
                                     </tr>
 

@@ -62,7 +62,8 @@ public class AccountController {
             responseBody.put("id", authenticatedCustomer.getId());
             responseBody.put("username", authenticatedCustomer.getUsername());
             responseBody.put("email", authenticatedCustomer.getEmail());
-
+            responseBody.put("admin", authenticatedCustomer.isAdmin());
+            
             return ResponseEntity.ok(responseBody);
 
         } 
@@ -107,7 +108,8 @@ public class AccountController {
         responseBody.put("id", currentCustomer.getId());
         responseBody.put("username", currentCustomer.getUsername());
         responseBody.put("email", currentCustomer.getEmail());
-
+        responseBody.put("admin", currentCustomer.isAdmin());
+        
         return ResponseEntity.ok(responseBody);
     }
 }

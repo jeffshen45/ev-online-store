@@ -101,8 +101,10 @@ public class CheckoutService {
             records.add(purchaseRepo.save(r));
         }
 
-     // Remove purchased vehicles from carts and mark them as sold.
-     // Keep the vehicle and its customization options in the database.
+     // Remove purchased vehicles from carts and put them on hold.
+     // A purchase does NOT mark a vehicle as SOLD: only an admin can do that
+     // (AdminVehicleService.updateVehicleStock). RESERVED keeps the car from
+     // being sold twice until the admin confirms the sale.
      for (Long vehicleId : boughtVehicleIds) {
 
          cartRepo.deleteByVehicle_Id(vehicleId);
@@ -113,7 +115,7 @@ public class CheckoutService {
                  ));
 
          purchasedVehicle.setAvailability(
-                 Vehicle.AvailabilityStatus.SOLD
+                 Vehicle.AvailabilityStatus.RESERVED
          );
 
          vehicleRepo.save(purchasedVehicle);
