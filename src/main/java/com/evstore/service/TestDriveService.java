@@ -3,21 +3,36 @@ package com.evstore.service;
 import com.evstore.dto.TestDriveRequest;
 import com.evstore.model.TestDriveBooking;
 import com.evstore.repository.TestDriveRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.context.ApplicationEventPublisher;
+import com.evstore.event.TestDriveBookedEvent;
+import com.evstore.model.Customer;
+import com.evstore.repository.CustomerRepository;
+
 //service layer for test drive booking operations
 @Service
 public class TestDriveService {
 
-    @Autowired
-    private TestDriveRepository testDriveRepo;
+	private final TestDriveRepository testDriveRepo;
+	private final CustomerRepository customerRepo;
+	private final ApplicationEventPublisher eventPublisher;
+
+	public TestDriveService(TestDriveRepository testDriveRepo,
+	                        CustomerRepository customerRepo,
+	                        ApplicationEventPublisher eventPublisher) {
+	    this.testDriveRepo = testDriveRepo;
+	    this.customerRepo = customerRepo;
+	    this.eventPublisher = eventPublisher;
+	}
 
     // schedule and validate a test drive reservation (UC06)
+	@Transactional
     public TestDriveBooking scheduleBooking(Long customerId, TestDriveRequest request) {
 
         //check that essential inputs are not empty
@@ -77,6 +92,11 @@ public class TestDriveService {
         
         // trigger automated reminder log
         sendBookingReminder(savedBooking);
+        
+        Customer customer = customerRepo.findById(customerId)
+                .orElseThrow(() -> new IllegalStateException("Customer not found"));
+        eventPublisher.publishEvent(new TestDriveBookedEvent(customer, savedBooking));
+        
         return savedBooking;
     }
 
