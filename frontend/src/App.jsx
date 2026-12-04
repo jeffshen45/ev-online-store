@@ -102,8 +102,14 @@ function App() {
 
                 {/* Vehicle pages */}
                 <Route path="/vehicles" element={<Vehicles />} />
-                <Route path="/vehicles/new" element={<VehicleForm />} />
-				
+				<Route
+				    path="/vehicles/new"
+				    element={
+				        <RequireAdmin>
+				            <VehicleForm />
+				        </RequireAdmin>
+				    }
+				/>
                 <Route path="/vehicles/:id" element={<VehicleDetails />} />
 
 				<Route path="/vehicles/compare" element={<VehicleCompare />} />
@@ -151,10 +157,14 @@ function App() {
                     element={<LoanCalculator />}
                 />
 
-                <Route
-                    path="/admin/reports"
-                    element={<AdminReports />}
-                />
+				<Route
+				    path="/admin/reports"
+				    element={
+				        <RequireAdmin>
+				            <AdminReports />
+				        </RequireAdmin>
+				    }
+				/>
 
 				<Route
 				    path="/admin/inventory"

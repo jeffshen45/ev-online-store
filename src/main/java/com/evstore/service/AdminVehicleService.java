@@ -201,6 +201,12 @@ public class AdminVehicleService {
         if (vehicle.getAvailability() == null) {
             vehicle.setAvailability(Vehicle.AvailabilityStatus.AVAILABLE);
         }
+        
+        // link it to its make/model type (created if new) so it shows in the type's stock
+        // counts and is removed together with the type
+        if (vehicle.getVehicleTypeId() == null) {
+            vehicle.setVehicleTypeId(findOrCreateType(vehicle).getId());
+        }
 
         Vehicle saved = vehicleRepo.save(vehicle);
         createDefaultOptions(saved);
