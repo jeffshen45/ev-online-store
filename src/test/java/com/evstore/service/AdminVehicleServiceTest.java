@@ -127,7 +127,7 @@ public class AdminVehicleServiceTest {
     //test deleting an existing vehicle from inventory
     @Test
     void testDeleteVehicle_Success() {
-        when(vehicleRepo.existsById(1L)).thenReturn(true);
+        when(vehicleRepo.findById(1L)).thenReturn(Optional.of(new Vehicle("Tesla", "Model 3", 2025, new BigDecimal("45000"), 0)));
         doNothing().when(vehicleRepo).deleteById(1L);
         assertDoesNotThrow(() -> adminVehicleService.deleteVehicle(1L));
         verify(vehicleRepo, times(1)).deleteById(1L);
@@ -137,7 +137,7 @@ public class AdminVehicleServiceTest {
     // verify that attempting to delete a vehicle id that doesn't exist throws an exception
     @Test
     void testDeleteVehicle_NotFound_ThrowsException() {
-        when(vehicleRepo.existsById(99L)).thenReturn(false);
+        when(vehicleRepo.findById(99L)).thenReturn(Optional.empty());
         Exception ex = assertThrows(IllegalArgumentException.class, () -> adminVehicleService.deleteVehicle(99L));
         assertTrue(ex.getMessage().contains("Cannot delete"));
     }

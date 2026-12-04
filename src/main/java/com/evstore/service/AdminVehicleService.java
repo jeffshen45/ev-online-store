@@ -220,15 +220,21 @@ public class AdminVehicleService {
         Vehicle car = vehicleRepo.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Vehicle not found with id: " + id));
 
+        if (req.getPrice() != null && req.getPrice().signum() <= 0) {
+            throw new IllegalArgumentException("Price must be greater than 0");
+        }
+        if (req.getMileage() != null && req.getMileage() < 0) {
+            throw new IllegalArgumentException("Mileage cannot be negative");
+        }
+
         if (req.getPrice() != null) {
             car.setPrice(req.getPrice());
         }
-        
+
         if (req.getMileage() != null) {
             car.setMileage(req.getMileage());
         }
-        
-        
+
         if (req.getAvailability() != null && !req.getAvailability().trim().isEmpty()) {
             try {
                 car.setAvailability(Vehicle.AvailabilityStatus.valueOf(req.getAvailability().trim().toUpperCase()));
@@ -239,16 +245,20 @@ public class AdminVehicleService {
 
         return vehicleRepo.save(car);
     }
-
     
     
     // remove vehicle from inventory
     @Transactional
     public void deleteVehicle(Long id) {
-        if (!vehicleRepo.existsById(id)) {
-            throw new IllegalArgumentException("Cannot delete, vehicle id not found: " + id);
+        Vehicle car = vehicleRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Cannot delete, vehicle id not found: " + id));
+
+        // same protection as removing a vehicle type: a reserved car is already paid for
+        if (car.getAvailability() == Vehicle.AvailabilityStatus.RESERVED) {
+            throw new IllegalArgumentException("Cannot delete vehicle " + id
+                    + ": it is reserved and awaiting sale confirmation. Mark it as sold or available first.");
         }
-        
+
         deleteVehicleAndDependents(id);
     }
     
