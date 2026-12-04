@@ -1,0 +1,87 @@
+.admin-inventory .admin-section {
+    margin-bottom: 36px;
+}
+
+.admin-inventory .admin-section h2,
+.admin-inventory .admin-form h2 {
+    font-size: 19px;
+    color: #183c60;
+    margin: 0 0 18px;
+}
+
+.admin-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 4px;
+}
+
+.admin-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.admin-filters select,
+.row-actions select {
+    height: 34px;
+    padding: 4px 8px;
+    border: 1px solid #dce2e8;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #263746;
+    font-size: 12px;
+}
+
+.admin-form {
+    margin-bottom: 36px;
+}
+
+.form-hint {
+    color: #657281;
+    font-size: 13px;
+    margin: -8px 0 18px;
+}
+
+.row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.row-actions .button-primary {
+    color: #ffffff;
+    background: #183c60;
+    border-color: #183c60;
+    cursor: pointer;
+}
+
+.row-actions .button-primary:hover {
+    background: #24547d;
+}
+
+.button-outline {
+    background: #ffffff;
+    border-color: #d5dce4;
+    color: #183c60;
+    cursor: pointer;
+}
+
+.button-outline:hover {
+    background: #f3f6f9;
+}
+
+.success-message {
+    color: #2f6b45;
+    background: #eef7f1;
+    border: 1px solid #cfe5d6;
+}
+
+@media (max-width: 600px) {
+    .admin-section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

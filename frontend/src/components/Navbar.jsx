@@ -59,6 +59,21 @@ function Navbar() {
 
     }
 
+	
+	//	Accessing car inventory and analytics is admin-only
+	if (user && user.admin) {
+
+	    navigation.push({
+	        name: 'Inventory',
+	        path: '/admin/inventory'
+	    })
+
+	    navigation.push({
+	        name: 'Analytics',
+	        path: '/admin/reports'
+	    })
+	}
+	
 
     return (
 

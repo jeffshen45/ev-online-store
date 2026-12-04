@@ -1,7 +1,10 @@
 package com.evstore.service;
 
 import com.evstore.dto.TestDriveRequest;
+import com.evstore.event.TestDriveBookedEvent;
+import com.evstore.model.Customer;
 import com.evstore.model.TestDriveBooking;
+import com.evstore.repository.CustomerRepository;
 import com.evstore.repository.TestDriveRepository;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -12,10 +15,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.context.ApplicationEventPublisher;
 
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -29,6 +34,13 @@ public class TestDriveServiceTest {
     @Mock
     private TestDriveRepository testDriveRepo;
 
+    @Mock
+    private CustomerRepository customerRepo;
+
+    @Mock
+    private ApplicationEventPublisher eventPublisher;
+
+    
     @InjectMocks
     private TestDriveService testDriveService;
 
@@ -69,6 +81,7 @@ public class TestDriveServiceTest {
     void shouldScheduleDealershipBookingSuccessfully() {
         when(testDriveRepo.existsByCarModelAndBookingDateAndTimeSlotAndStatus("CyberSedan Alpha", futureBookingDate, "14:00", "CONFIRMED")).thenReturn(false);
         when(testDriveRepo.save(any(TestDriveBooking.class))).thenReturn(savedDealershipTestDriveBooking);
+        when(customerRepo.findById(testCustomerId)).thenReturn(Optional.of(new Customer()));
 
         TestDriveBooking scheduledBookingResult = testDriveService.scheduleBooking(testCustomerId, validDealershipTestDriveRequest);
 
@@ -77,6 +90,7 @@ public class TestDriveServiceTest {
         assertEquals("CyberSedan Alpha", scheduledBookingResult.getCarModel());
         assertEquals("DEALERSHIP", scheduledBookingResult.getTestDriveType());
         verify(testDriveRepo, times(1)).save(any(TestDriveBooking.class));
+        verify(eventPublisher, times(1)).publishEvent(any(TestDriveBookedEvent.class));
     }
 
 
@@ -87,6 +101,7 @@ public class TestDriveServiceTest {
 
         when(testDriveRepo.existsByCarModelAndBookingDateAndTimeSlotAndStatus("CyberSedan Alpha", futureBookingDate, "16:00", "CONFIRMED")).thenReturn(false);
         when(testDriveRepo.save(any(TestDriveBooking.class))).thenReturn(savedHomeBooking);
+        when(customerRepo.findById(testCustomerId)).thenReturn(Optional.of(new Customer()));
 
         TestDriveBooking scheduledBookingResult = testDriveService.scheduleBooking(testCustomerId, validHomeTestDriveRequest);
 
@@ -95,6 +110,7 @@ public class TestDriveServiceTest {
         assertEquals("HOME", scheduledBookingResult.getTestDriveType());
         assertEquals("3359 Mississauga Road, Mississauga, ON", scheduledBookingResult.getDeliveryAddress());
         verify(testDriveRepo, times(1)).save(any(TestDriveBooking.class));
+        verify(eventPublisher, times(1)).publishEvent(any(TestDriveBookedEvent.class));
     }
 
 

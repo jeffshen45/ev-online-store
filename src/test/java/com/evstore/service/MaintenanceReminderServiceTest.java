@@ -73,13 +73,7 @@ public class MaintenanceReminderServiceTest {
 
         when(purchaseRepo.findByCustomer_IdOrderByPurchasedAtDesc(1L)).thenReturn(List.of(record));
 
-        // 55000 km produces DUE_NOW reminders, so the service will look up the customer
-        Customer customer = new Customer();
-        customer.setId(1L);
-        customer.setUsername("testuser");
-        customer.setEmail("test@example.com");
-        when(customerRepo.findById(1L)).thenReturn(Optional.of(customer));
-
+        // getRemindersForCustomer is read-only; only checkAndNotify looks up the customer
         List<MaintenanceReminderResponse> result = maintenanceService.getRemindersForCustomer(1L);
         assertEquals(3, result.size());
 
