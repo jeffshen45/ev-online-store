@@ -25,6 +25,7 @@ Without these, payments will not work. The app will start if `STRIPE_SECRET_KEY`
 
 ## To check Email Notifications
 * Navigate to 'mailtrap.io'
+* Log into dummy email
 <details>
 <summary>Click to reveal</summary>
 * Username: evstoretest@outlook.com
