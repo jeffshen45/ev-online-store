@@ -19,6 +19,9 @@ import TestDrive from './pages/TestDrive.jsx'
 import LoanCalculator from './pages/LoanCalculator.jsx'
 import AdminReports from './pages/AdminReports.jsx'
 
+import { Elements } from '@stripe/react-stripe-js'
+import { stripePromise } from './stripe'
+
 function Home() {
     return (
         <main className="page-container">
@@ -119,7 +122,9 @@ function App() {
                     path="/checkout"
                     element={
                         <RequireAuth>
-                            <Checkout />
+							<Elements stripe={stripePromise}>
+						    	<Checkout />
+							</Elements>
                         </RequireAuth>
                     }
                 />
