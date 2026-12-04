@@ -78,6 +78,27 @@ function Purchases() {
         loadData()
     }, [user])
 
+    // PB 19: re-check reminders every 5 seconds while the page is open,
+    // so a newly due service reminder shows up without refreshing
+    useEffect(() => {
+        if (!user || !user.id) {
+            return
+        }
+
+        const timer = setInterval(async () => {
+            try {
+                const reminderData = await apiRequest(`/api/maintenance/reminders/${user.id}`)
+                if (Array.isArray(reminderData)) {
+                    setReminders(reminderData)
+                }
+            } catch (e) {
+                // ignore, try again on the next tick
+            }
+        }, 5000)
+
+        return () => clearInterval(timer)
+    }, [user])
+
     if (loading) {
         return (
             <main className="page-container">
@@ -119,34 +140,34 @@ function Purchases() {
                 <section className="maintenance-section">
                     <h2>Scheduled Maintenance & Service Alerts</h2>
                     <p className="subtitle">
-                        Automated mileage and battery health reminders for your registered fleet.
+                        Service reminders for the vehicles you've purchased, based on time since purchase and mileage.
                     </p>
                     <div className="reminder-grid">
-                        {reminders.map(rem => {
+                        {reminders.map((rem, index) => {
+                            // field names match MaintenanceReminderResponse on the backend
                             let badgeClass = 'status-badge status-ok'
-                            if (rem.status === 'OVERDUE' || rem.status === 'DUE_SOON') {
+                            if (rem.urgency === 'DUE_NOW') {
                                 badgeClass = 'status-badge status-due'
-                            } else if (rem.status === 'UPCOMING') {
+                            } else if (rem.urgency === 'UPCOMING') {
                                 badgeClass = 'status-badge status-upcoming'
                             }
 
                             return (
-                                <div key={rem.id} className="reminder-card">
-                                    <span className={badgeClass}>{rem.status}</span>
+                                <div key={`${rem.vehicleName}-${rem.serviceType}-${index}`} className="reminder-card">
+                                    <span className={badgeClass}>
+                                        {String(rem.urgency || '').replace('_', ' ')}
+                                    </span>
                                     <span className="reminder-car-title">
-                                        {rem.vehicleMake} {rem.vehicleModel}
+                                        {rem.vehicleName}
                                     </span>
                                     <span className="reminder-service-name">
                                         {rem.serviceType}
                                     </span>
                                     <span className="reminder-meta">
-                                        Current: {Number(rem.currentMileage || 0).toLocaleString('en-CA')} km
+                                        {rem.recommendation}
                                     </span>
                                     <span className="reminder-meta">
-                                        Service Due: {Number(rem.dueMileage || 0).toLocaleString('en-CA')} km
-                                    </span>
-                                    <span className="reminder-meta">
-                                        Due Date: {formatDate(rem.dueDate)}
+                                        Mileage: {Number(rem.currentMileage || 0).toLocaleString('en-CA')} km
                                     </span>
                                 </div>
                             )
