@@ -18,7 +18,6 @@ public class TestDriveBooking {
     private Long customerId;
 
     
-    
     // EV vehicle model selected
     @Column(nullable = false)
     private String carModel;

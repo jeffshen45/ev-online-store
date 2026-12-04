@@ -8,6 +8,8 @@ public class CheckoutRequest {
 
     private String paymentType;
 
+    private String paymentIntentId;
+    
     private BigDecimal downPercent = new BigDecimal("10");
 
     private Integer months = 60;
@@ -38,4 +40,8 @@ public class CheckoutRequest {
     public void setMonths(Integer months) {
         this.months = months;
     }
+    
+    public String getPaymentIntentId() { return paymentIntentId; }
+    
+    public void setPaymentIntentId(String paymentIntentId) { this.paymentIntentId = paymentIntentId; }
 }
